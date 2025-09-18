@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sales Analytics Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+    }
+
+    header {
+      background-color: #2c3e50;
+      padding: 20px;
+      color: white;
+      text-align: center;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #ddd;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress {
+      height: 100%;
+      background: #27ae60;
+      width: 70%;
+    }
+
+    canvas {
+      width: 100%;
+      height: 200px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #ecf0f1;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sales Analytics Dashboard</h1>
+  </header>
+
+  <main class="dashboard">
+    <div class="card">
+      <h3>Total Sales</h3>
+      <p>$35,000</p>
+    </div>
+    <div class="card">
+      <h3>Customers</h3>
+      <p>1,240</p>
+    </div>
+    <div class="card">
+      <h3>Revenue Goal</h3>
+      <p>70% Achieved</p>
+      <div class="progress-bar">
+        <div class="progress"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Monthly Sales</h3>
+      <canvas id="salesChart"></canvas>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Sales Dashboard Inc.
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('salesChart');
+    const ctx = canvas.getContext('2d');
+
+    const data = [4000, 3200, 5000, 6000, 7500, 6500, 8000, 7000, 9000, 10000, 9500, 11000];
+    const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    function drawChart() {
+      const chartWidth = canvas.width;
+      const chartHeight = canvas.height;
+      const padding = 40;
+      const barWidth = (chartWidth - padding * 2) / data.length;
+
+      ctx.clearRect(0, 0, chartWidth, chartHeight);
+
+      const maxValue = Math.max(...data);
+      const scaleY = (chartHeight - padding * 2) / maxValue;
+
+      ctx.fillStyle = '#3498db';
+      ctx.font = '12px Arial';
+      ctx.textAlign = 'center';
+
+      data.forEach((value, i) => {
+        const barHeight = value * scaleY;
+        const x = padding + i * barWidth;
+        const y = chartHeight - padding - barHeight;
+
+        ctx.fillRect(x, y, barWidth - 5, barHeight);
+        ctx.fillText(labels[i], x + barWidth / 2 - 5, chartHeight - 10);
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = 200;
+      drawChart();
+    });
+
+    // Initial chart render
+    canvas.width = canvas.offsetWidth;
+    canvas.height = 200;
+    drawChart();
+  </script>
+</body>
+</html>
